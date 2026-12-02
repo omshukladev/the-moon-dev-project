@@ -201,7 +201,7 @@
   },
   {
     "title": " MIDNIGHT SIGNAL TEST",
-    "type": "film",
+    "type": "single",
     "date": "DEC 2026",
     "duration": "0:30",
     "formatSpec": "HD · STEREO",
@@ -255,6 +255,6 @@
     "id": "rel-1796197914989",
     "slug": "midnight-signal-test",
     "createdAt": "2026-12-02T07:51:54.988Z",
-    "updatedAt": "2026-12-02T07:52:22.704Z"
+    "updatedAt": "2026-12-02T08:11:55.530Z"
   }
 ]

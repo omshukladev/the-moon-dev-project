@@ -21,6 +21,9 @@ const mono = JetBrains_Mono({
 export const metadata: Metadata = {
   title: "The Moon Devs Studio — Release Page",
   description: "Short film and music single releases from The Moon Devs Studio.",
+  icons: {
+    icon: "/icon.svg",
+  },
 };
 
 export default function RootLayout({
