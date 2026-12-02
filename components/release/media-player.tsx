@@ -68,13 +68,13 @@ export function MediaPlayer({ release, tab, onTab }: Props) {
         <div className="flex flex-wrap items-center justify-between gap-2 w-full">
           <Tabs value={tab} onValueChange={(v) => onTab(v as "trailer" | "audio")} className="w-auto">
             <TabsList className="bg-[#18181B] border border-white/10">
-              <TabsTrigger value="trailer" className="data-[state=active]:bg-[#111113] data-[state=active]:text-white">
+              <TabsTrigger value="trailer" className="rounded-md data-[state=active]:bg-[#E0E0FF] data-[state=active]:text-[#09090B]">
                 <span className="inline-flex items-center gap-1.5">
                   <Clapperboard data-icon="inline-start" />
                   Official Trailer
                 </span>
               </TabsTrigger>
-              <TabsTrigger value="audio" className="data-[state=active]:bg-[#111113] data-[state=active]:text-white">
+              <TabsTrigger value="audio" className="rounded-md data-[state=active]:bg-[#E0E0FF] data-[state=active]:text-[#09090B]">
                 <span className="inline-flex items-center gap-1.5">
                   <AudioLines data-icon="inline-start" />
                   Original Track
@@ -93,6 +93,7 @@ export function MediaPlayer({ release, tab, onTab }: Props) {
               {!trailerOn ? (
                 <>
                   <img
+                    key={posterSrc}
                     src={posterSrc}
                     alt="Official trailer still"
                     className="size-full object-cover"
@@ -134,6 +135,7 @@ export function MediaPlayer({ release, tab, onTab }: Props) {
           <TabsContent value="audio" className="w-full">
             <div className="rounded-md bg-[#09090B] border border-white/10 p-6 flex flex-col gap-6">
               <audio
+                key={release.audioUrl}
                 ref={audioRef}
                 src={release.audioUrl}
                 preload="metadata"

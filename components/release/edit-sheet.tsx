@@ -22,6 +22,7 @@ import {
 } from "@/components/ui/select";
 import { Separator } from "@/components/ui/separator";
 import { Plus, Trash2 } from "lucide-react";
+import { LocalFileField } from "@/components/release/local-file-field";
 import type { Release, ReleaseType, PlatformLink, Credit, ReleaseSpecs } from "@/lib/types";
 
 interface Props {
@@ -174,22 +175,13 @@ export function EditSheet({ open, onOpen, initial, mode, onSaved }: Props) {
 
           <Separator className="bg-white/10" />
 
-          <div className="flex flex-col gap-2">
-            <Label htmlFor="f-cover">Thumbnail / Cover URL</Label>
-            <Input id="f-cover" value={form.coverUrl} onChange={(e) => set("coverUrl", e.target.value)} placeholder="https://... or /images/..." className="bg-[#09090B] border-white/10 text-white" />
-          </div>
-          <div className="flex flex-col gap-2">
-            <Label htmlFor="f-poster">Trailer poster URL</Label>
-            <Input id="f-poster" value={form.trailerPosterUrl} onChange={(e) => set("trailerPosterUrl", e.target.value)} className="bg-[#09090B] border-white/10 text-white" />
-          </div>
+          <LocalFileField id="f-cover" label="Thumbnail / Cover URL" value={form.coverUrl} onChange={(v) => set("coverUrl", v)} kind="images" />
+          <LocalFileField id="f-poster" label="Trailer poster URL" value={form.trailerPosterUrl} onChange={(v) => set("trailerPosterUrl", v)} kind="images" />
           <div className="flex flex-col gap-2">
             <Label htmlFor="f-trailer">Trailer URL (YouTube / Vimeo)</Label>
             <Input id="f-trailer" value={form.trailerEmbedUrl} onChange={(e) => set("trailerEmbedUrl", e.target.value)} className="bg-[#09090B] border-white/10 text-white" />
           </div>
-          <div className="flex flex-col gap-2">
-            <Label htmlFor="f-audio">Audio URL</Label>
-            <Input id="f-audio" value={form.audioUrl} onChange={(e) => set("audioUrl", e.target.value)} className="bg-[#09090B] border-white/10 text-white" />
-          </div>
+          <LocalFileField id="f-audio" label="Audio URL" value={form.audioUrl} onChange={(v) => set("audioUrl", v)} kind="audio" placeholder="https://... or /audio/..." />
 
           <div className="grid grid-cols-1 gap-3">
             <div className="flex flex-col gap-2">

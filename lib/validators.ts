@@ -15,8 +15,10 @@ const imageUrl = z
     (v) =>
       v.startsWith("http://") ||
       v.startsWith("https://") ||
-      v.startsWith("/images/"),
-    "Use http, https, or /images/ path"
+      v.startsWith("/images/") ||
+      v.startsWith("data:image/") ||
+      v.startsWith("blob:"),
+    "Use http, https, /images/ path, or uploaded file"
   );
 
 const trailerUrl = z
@@ -37,8 +39,10 @@ const audioUrlSchema = z
     (v) =>
       v.startsWith("http://") ||
       v.startsWith("https://") ||
-      v.startsWith("/audio/"),
-    "Use http, https, or /audio/ path"
+      v.startsWith("/audio/") ||
+      v.startsWith("data:audio/") ||
+      v.startsWith("blob:"),
+    "Use http, https, /audio/ path, or uploaded file"
   );
 
 const optionalHttpUrl = z

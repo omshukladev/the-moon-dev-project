@@ -198,5 +198,63 @@
     "createdAt": "2026-12-01T00:00:00.000Z",
     "updatedAt": "2026-12-01T00:00:00.000Z",
     "seed": true
+  },
+  {
+    "title": " MIDNIGHT SIGNAL TEST",
+    "type": "film",
+    "date": "DEC 2026",
+    "duration": "0:30",
+    "formatSpec": "HD · STEREO",
+    "logline": "A night operator tests a lunar relay with a thirty second tone to check picture and sound sync.",
+    "coverUrl": "https://picsum.photos/seed/moonfilm/600/800",
+    "trailerPosterUrl": "https://picsum.photos/seed/trailerstill/1280/720",
+    "trailerEmbedUrl": "https://www.youtube.com/embed/qctjkpHSxck",
+    "audioUrl": "https://samplelib.com/mp3/sample-30s.mp3",
+    "trackTitle": "Midnight Signal Test Tone",
+    "trackMeta": "MOON DEVS TEST · 90 BPM · A MINOR",
+    "platformLinks": [
+      {
+        "id": "pl-osvplh",
+        "label": "YouTube",
+        "url": "https://youtube.com",
+        "icon": "youtube"
+      },
+      {
+        "id": "pl-jg9qhc",
+        "label": "Spotify",
+        "url": "https://open.spotify.com",
+        "icon": "spotify"
+      },
+      {
+        "id": "pl-pcy63l",
+        "label": "sound cloud ",
+        "url": "https://open.spotify.com",
+        "icon": "link"
+      }
+    ],
+    "credits": [
+      {
+        "id": "c-kxrbex",
+        "role": "Director",
+        "name": "Aria",
+        "initials": "MD",
+        "accent": "primary",
+        "url": "https://example.com/aria"
+      }
+    ],
+    "tools": [
+      "Runway Gen-3",
+      "Ableton Live 12"
+    ],
+    "specs": {
+      "aspectRatio": "2.39:1",
+      "audioMaster": "DOLBY ATMOS",
+      "lufs": "-14.0"
+    },
+    "directorNote": "This is a connectivity test to verify cover, trailer, audio, links and credits save and play.",
+    "id": "rel-1796197914989",
+    "slug": "midnight-signal-test",
+    "createdAt": "2026-12-02T07:51:54.988Z",
+    "updatedAt": "2026-12-02T07:52:22.704Z"
   }
 ]

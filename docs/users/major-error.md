@@ -34,3 +34,11 @@ Why it happened: installed lucide-react 1.86 uses new naming, no Youtube brand e
 How I fixed it: use Play icon for YouTube, Music2 for audio, Cloud for SoundCloud, Clapperboard for film, AtSign for social, Link2 fallback.
 Files touched: components/release/platform-strip.tsx
 Check: tsc clean yes, build clean yes
+
+## 2026 12 02 Sync plus cover plus console error
+
+What you saw: cover URL edit did not show, dropdown looked rough, film and single tabs out of sync, latest lost after reload, console error about script tag in ThemeProvider.
+Why it happened: hero and player cached first image and audio src in state with no reset key, save only patched local list with no reload or storage, ThemeProvider from next-themes injects script tag that Next flags in client render.
+How I fixed it: moved theme to layout only, keyed images and audio to URL plus slug, reload from API with keepSlug after save, persist active slug to localStorage plus URL, restyled picker and tabs, added upload API plus local picker.
+Files touched: app/layout.tsx, components/release/release-page.tsx, hero.tsx, media-player.tsx, top-bar.tsx, edit-sheet.tsx, local-file-field.tsx, app/api/uploads/route.ts, lib/validators.ts
+Check: tsc clean yes, build clean yes

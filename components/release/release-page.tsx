@@ -2,7 +2,6 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { toast, Toaster } from "sonner";
-import { ThemeProvider } from "next-themes";
 import { BackgroundLayer } from "@/components/release/background-layer";
 import { TopBar } from "@/components/release/top-bar";
 import { Hero } from "@/components/release/hero";
@@ -23,19 +22,25 @@ export default function ReleasePage() {
   const [sheetMode, setSheetMode] = useState<"edit" | "create">("edit");
   const [loading, setLoading] = useState(true);
 
-  const load = useCallback(async () => {
+  const load = useCallback(async (keepSlug?: string | null) => {
     try {
       const params = new URLSearchParams(window.location.search);
-      const wanted = params.get("release");
+      const wanted = keepSlug ?? params.get("release") ?? localStorage.getItem("moon:active-release");
       const res = await fetch("/api/releases", { cache: "no-store" });
       const data = await res.json();
       const list: Release[] = data.releases ?? [];
       setReleases(list);
-      const first = list.find((r) => r.slug === wanted) ?? list.find((r) => r.type === "film") ?? list[0];
+      const first =
+        list.find((r) => r.slug === wanted) ??
+        (keepSlug ? list.find((r) => r.slug === keepSlug) : undefined) ??
+        (wanted ? list.find((r) => r.slug === wanted) : undefined) ??
+        list.find((r) => r.type === "film") ??
+        list[0];
       if (first) {
         setActiveSlug(first.slug);
         setMode(first.type);
         setTab(first.type === "film" ? "trailer" : "audio");
+        localStorage.setItem("moon:active-release", first.slug);
       }
     } catch {
       toast.error("Could not load releases");
@@ -72,6 +77,7 @@ export default function ReleasePage() {
     setActiveSlug(slug);
     setMode(r.type);
     setTab(r.type === "film" ? "trailer" : "audio");
+    localStorage.setItem("moon:active-release", slug);
     const url = new URL(window.location.href);
     url.searchParams.set("release", slug);
     window.history.replaceState(null, "", url.toString());
@@ -109,7 +115,7 @@ export default function ReleasePage() {
   }
 
   return (
-    <ThemeProvider attribute="class" defaultTheme="dark" forcedTheme="dark">
+    <>
       <BackgroundLayer />
       <div className="relative z-10 min-h-screen flex flex-col">
         <TopBar
@@ -168,9 +174,15 @@ export default function ReleasePage() {
           });
           setActiveSlug(r.slug);
           setMode(r.type);
+          setTab(r.type === "film" ? "trailer" : "audio");
+          localStorage.setItem("moon:active-release", r.slug);
+          const url = new URL(window.location.href);
+          url.searchParams.set("release", r.slug);
+          window.history.replaceState(null, "", url.toString());
+          load(r.slug);
         }}
       />
       <Toaster richColors position="bottom-right" />
-    </ThemeProvider>
+    </>
   );
 }

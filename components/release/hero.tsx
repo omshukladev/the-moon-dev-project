@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { CardContainer, CardBody, CardItem } from "@/components/ui/3d-card";
 import { TextGenerateEffect } from "@/components/ui/text-generate-effect";
 import { HoverBorderGradient } from "@/components/ui/hover-border-gradient";
@@ -14,7 +14,11 @@ interface Props {
 }
 
 export function Hero({ release, onPrimary }: Props) {
-  const [imgSrc, setImgSrc] = useState(release.coverUrl);
+  const [failed, setFailed] = useState(false);
+  useEffect(() => {
+    setFailed(false);
+  }, [release.coverUrl, release.slug]);
+  const imgSrc = failed ? "/images/fallback-cover.svg" : release.coverUrl;
   const isFilm = release.type === "film";
 
   return (
@@ -24,10 +28,11 @@ export function Hero({ release, onPrimary }: Props) {
           <CardBody className="h-auto w-full max-w-sm rounded-lg bg-[#111113] border border-white/10 p-2.5 overflow-hidden">
             <CardItem translateZ={40} className={`relative w-full overflow-hidden rounded-md bg-[#18181B] ${isFilm ? "aspect-[3/4]" : "aspect-square"}`}>
               <img
+                key={imgSrc}
                 src={imgSrc}
                 alt={`${release.title} cover art`}
                 className="size-full object-cover"
-                onError={() => setImgSrc("/images/fallback-cover.svg")}
+                onError={() => setFailed(true)}
               />
               <div className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-[#09090B]/50 via-transparent to-[#E0E0FF]/10" aria-hidden="true" />
               <button

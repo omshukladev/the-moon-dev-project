@@ -67,13 +67,16 @@ export function TopBar({ releases, active, mode, onMode, onPick, onShare, onEdit
           </div>
 
           <Select value={active.slug} onValueChange={onPick}>
-            <SelectTrigger className="w-36 bg-[#18181B] border-white/10 text-[#FAFAFA]" aria-label="Select release">
+            <SelectTrigger className="w-auto max-w-48 gap-2 rounded-full bg-[#18181B] border-white/10 text-[#FAFAFA] px-4" aria-label="Select release">
               <SelectValue placeholder="Release" />
             </SelectTrigger>
-            <SelectContent className="bg-[#111113] border-white/10 text-[#FAFAFA]">
+            <SelectContent className="min-w-64 rounded-xl bg-[#111113]/95 border-white/10 text-[#FAFAFA] backdrop-blur-md p-1.5">
               {releases.map((r) => (
-                <SelectItem key={r.slug} value={r.slug}>
-                  {r.title}
+                <SelectItem key={r.slug} value={r.slug} className="rounded-lg px-3 py-2.5 focus:bg-[#18181B]">
+                  <span className="flex flex-col gap-0.5 text-left">
+                    <span className="truncate text-[13px] font-medium">{r.title}</span>
+                    <span className="font-mono text-[10px] uppercase tracking-wider text-[#A1A1AA]">{r.type === "film" ? "Short film" : "Music single"} · {r.date}</span>
+                  </span>
                 </SelectItem>
               ))}
             </SelectContent>
