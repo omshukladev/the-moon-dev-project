@@ -33,8 +33,9 @@ yarn-error.log*
 # env files (can opt-in for committing if needed)
 .env*
 
-# vercel
-.vercel
+# extra reference assets (screenshot + stitch html, not part of build)
+extra/
+
 
 # typescript
 *.tsbuildinfo

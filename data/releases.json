@@ -1,0 +1,202 @@
+[
+  {
+    "id": "seed-film-eclipse",
+    "slug": "eclipse-of-the-static",
+    "title": "ECLIPSE OF THE STATIC",
+    "type": "film",
+    "date": "DEC 2026",
+    "duration": "04:18",
+    "formatSpec": "4K · DOLBY ATMOS",
+    "logline": "An acoustic archivist stationed on a decommissioned lunar relay decodes a forgotten human transmission buried inside 35mm analog tape hiss.",
+    "coverUrl": "/images/film-poster.svg",
+    "trailerPosterUrl": "/images/trailer-poster.svg",
+    "trailerEmbedUrl": "https://www.youtube.com/embed/dQw4w9WgXcQ",
+    "audioUrl": "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3",
+    "trackTitle": "Eclipse of the Static (Main Theme)",
+    "trackMeta": "THE MOON DEVS STUDIO · 118 BPM · F# MINOR",
+    "platformLinks": [
+      {
+        "id": "pl-yt",
+        "label": "YouTube",
+        "url": "https://youtube.com",
+        "icon": "youtube"
+      },
+      {
+        "id": "pl-sp",
+        "label": "Spotify",
+        "url": "https://open.spotify.com",
+        "icon": "spotify"
+      },
+      {
+        "id": "pl-am",
+        "label": "Apple Music",
+        "url": "https://music.apple.com",
+        "icon": "apple"
+      },
+      {
+        "id": "pl-sc",
+        "label": "SoundCloud",
+        "url": "https://soundcloud.com",
+        "icon": "cloud"
+      },
+      {
+        "id": "pl-lb",
+        "label": "Letterboxd",
+        "url": "https://letterboxd.com",
+        "icon": "film"
+      },
+      {
+        "id": "pl-x",
+        "label": "X / Social",
+        "url": "https://x.com",
+        "icon": "at"
+      }
+    ],
+    "credits": [
+      {
+        "id": "c1",
+        "role": "Director",
+        "name": "Soren Vance",
+        "initials": "SV",
+        "accent": "primary",
+        "url": "https://example.com/soren"
+      },
+      {
+        "id": "c2",
+        "role": "Music & Sound Design",
+        "name": "Mina Lin",
+        "initials": "ML",
+        "accent": "secondary"
+      },
+      {
+        "id": "c3",
+        "role": "AI Cinematography",
+        "name": "Kaelen Rourke",
+        "initials": "KR",
+        "accent": "primary"
+      },
+      {
+        "id": "c4",
+        "role": "Visual Effects & Color",
+        "name": "The Moon Devs Lab",
+        "initials": "TM",
+        "accent": "primary",
+        "url": "https://example.com/lab"
+      },
+      {
+        "id": "c5",
+        "role": "Mixing & Dolby Atmos Mastering",
+        "name": "Arjun Thorne at Observatory Sound",
+        "initials": "AT",
+        "accent": "secondary"
+      }
+    ],
+    "tools": [
+      "Runway Gen-3",
+      "Suno v4",
+      "Midjourney v6",
+      "DaVinci Resolve",
+      "Ableton Live 12"
+    ],
+    "specs": {},
+    "directorNote": "We wanted to treat generative cinema with the patience of celluloid — every frame was scored against real analog tape loops so the static feels inhabited, never synthetic.",
+    "createdAt": "2026-12-01T00:00:00.000Z",
+    "updatedAt": "2026-12-02T06:32:26.868Z",
+    "seed": true
+  },
+  {
+    "id": "seed-single-nocturne",
+    "slug": "nocturne-in-zinc",
+    "title": "NOCTURNE IN ZINC",
+    "type": "single",
+    "date": "DEC 2026",
+    "duration": "03:54",
+    "formatSpec": "24-BIT · 118 BPM",
+    "logline": "Recorded on Prophet-6 and lunar field tapes in Reykjavik — a slow burning analog pulse built for late night headphone listening.",
+    "coverUrl": "/images/single-cover.svg",
+    "trailerPosterUrl": "/images/trailer-poster.svg",
+    "trailerEmbedUrl": "https://www.youtube.com/embed/dQw4w9WgXcQ",
+    "audioUrl": "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-9.mp3",
+    "trackTitle": "Nocturne in Zinc (Original Mix)",
+    "trackMeta": "THE MOON DEVS STUDIO · 118 BPM · C# MINOR",
+    "platformLinks": [
+      {
+        "id": "pl-yt2",
+        "label": "YouTube",
+        "url": "https://youtube.com",
+        "icon": "youtube"
+      },
+      {
+        "id": "pl-sp2",
+        "label": "Spotify",
+        "url": "https://open.spotify.com",
+        "icon": "spotify"
+      },
+      {
+        "id": "pl-am2",
+        "label": "Apple Music",
+        "url": "https://music.apple.com",
+        "icon": "apple"
+      },
+      {
+        "id": "pl-sc2",
+        "label": "SoundCloud",
+        "url": "https://soundcloud.com",
+        "icon": "cloud"
+      },
+      {
+        "id": "pl-lb2",
+        "label": "Letterboxd",
+        "url": "https://letterboxd.com",
+        "icon": "film"
+      },
+      {
+        "id": "pl-x2",
+        "label": "X / Social",
+        "url": "https://x.com",
+        "icon": "at"
+      }
+    ],
+    "credits": [
+      {
+        "id": "c1",
+        "role": "Producer",
+        "name": "Mina Lin",
+        "initials": "ML",
+        "accent": "primary",
+        "url": "https://example.com/mina"
+      },
+      {
+        "id": "c2",
+        "role": "Synth Design",
+        "name": "Kaelen Rourke",
+        "initials": "KR",
+        "accent": "secondary"
+      },
+      {
+        "id": "c3",
+        "role": "Mixing",
+        "name": "Arjun Thorne",
+        "initials": "AT",
+        "accent": "primary"
+      }
+    ],
+    "tools": [
+      "Prophet-6",
+      "Ableton Live 12",
+      "Suno v4",
+      "Observatory Sound"
+    ],
+    "specs": {
+      "aspectRatio": "1:1 SINGLE",
+      "audioMaster": "24-BIT / 96KHZ",
+      "tempoOrKey": "118 BPM · C# MIN",
+      "colorSpace": "STEREO",
+      "lufs": "-12.5"
+    },
+    "directorNote": "We tracked this live to tape in one night. No edits, only fades, so the hum of the room stays in the mix.",
+    "createdAt": "2026-12-01T00:00:00.000Z",
+    "updatedAt": "2026-12-01T00:00:00.000Z",
+    "seed": true
+  }
+]

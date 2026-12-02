@@ -1,26 +1,78 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@custom-variant dark (&:is(.dark *));
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-body);
+  --font-display: var(--font-display);
+  --font-body: var(--font-body);
+  --font-mono: var(--font-lunar-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+:root {
+  --background: #09090B;
+  --foreground: #FAFAFA;
+  --font-display: "Instrument Serif", serif;
+  --font-body: "Inter", sans-serif;
+  --font-lunar-mono: "JetBrains Mono", monospace;
+}
+
+.dark {
+  --background: #09090B;
+  --foreground: #FAFAFA;
+}
+
+@layer base {
+  body {
+    background: #09090B;
+    color: #FAFAFA;
+    font-family: var(--font-body);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.lunar-grid-bg {
+  background-image:
+    radial-gradient(rgba(250, 250, 250, 0.08) 1px, transparent 1px),
+    linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 28px 28px, 56px 56px, 56px 56px;
+  mask-image: radial-gradient(ellipse 75% 65% at 50% 25%, #000 35%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 25%, #000 35%, transparent 100%);
+}
+
+@keyframes spotlightEnter {
+  0% { opacity: 0; transform: translate(-20%, -15%) scale(0.85); }
+  100% { opacity: 1; transform: translate(0%, 0%) scale(1); }
+}
+
+.animate-spotlight {
+  animation: spotlightEnter 1.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes beamPulse {
+  0%, 100% { opacity: 0.14; }
+  50% { opacity: 0.24; }
+}
+
+.animate-beam-slow {
+  animation: beamPulse 8s ease-in-out infinite;
+}
+
+.eq-bar {
+  transform-origin: bottom;
+  animation: eqBar 0.9s ease-in-out infinite;
+  animation-play-state: paused;
+}
+
+.eq-playing .eq-bar {
+  animation-play-state: running;
+}
+
+@keyframes eqBar {
+  0%, 100% { transform: scaleY(0.25); }
+  50% { transform: scaleY(1); }
 }

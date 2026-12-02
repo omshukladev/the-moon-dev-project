@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+  <rect width="1280" height="720" fill="#09090B"/>
+  <ellipse cx="980" cy="360" rx="180" ry="180" fill="none" stroke="#E0E0FF" stroke-width="4" opacity="0.9"/>
+  <rect x="120" y="220" width="760" height="280" rx="12" fill="#111113" stroke="#27272A"/>
+  <circle cx="500" cy="360" r="44" fill="#E0E0FF"/>
+  <text x="500" y="372" text-anchor="middle" fill="#09090B" font-size="28">▶</text>
+  <text x="160" y="280" fill="#A1A1AA" font-family="monospace" font-size="18">OFFICIAL TRAILER · 01:42</text>
+</svg>

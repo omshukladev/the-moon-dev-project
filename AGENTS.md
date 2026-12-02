@@ -1,9 +1,13 @@
-<!-- BEGIN:nextjs-agent-rules -->
+# AGENTS.md
 
-## This is NOT the Next.js you know
+This file is for coding agents working in this repo. The full working guide lives in AGENT.md. Read that file before changing code.
 
-This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+## Quick rules
 
-This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
-
-<!-- END:nextjs-agent-rules -->
+1. Next.js App Router plus TypeScript plus Tailwind v4 plus shadcn plus Aceternity.
+2. Dark Zinc theme only. Background layer stays pointer events none at z 0. Content at z 10.
+3. Server routes must validate with Zod. Keep seed fallback working.
+4. Credits with url are external links. Credits without url are plain text.
+5. Run npx tsc --noEmit plus npm run build before push.
+6. Update docs/users/session-log.md. Log errors in docs/users/major-error.md.
+7. extra/ is git ignored reference only.

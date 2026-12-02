@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="800" viewBox="0 0 600 800">
+  <defs>
+    <radialGradient id="g" cx="50%" cy="30%" r="80%">
+      <stop offset="0%" stop-color="#E0E0FF" stop-opacity="0.35"/>
+      <stop offset="45%" stop-color="#818CF8" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#09090B" stop-opacity="1"/>
+    </radialGradient>
+  </defs>
+  <rect width="600" height="800" fill="#09090B"/>
+  <rect width="600" height="800" fill="url(#g)"/>
+  <circle cx="300" cy="220" r="70" fill="none" stroke="#E0E0FF" stroke-width="3" opacity="0.9"/>
+  <circle cx="300" cy="220" r="70" fill="#09090B" opacity="0.55"/>
+  <rect x="240" y="360" width="120" height="280" rx="8" fill="#111113" stroke="#27272A"/>
+  <text x="300" y="520" text-anchor="middle" fill="#FAFAFA" font-family="serif" font-size="28">MOON</text>
+  <text x="300" y="550" text-anchor="middle" fill="#A1A1AA" font-family="monospace" font-size="12">RELEASE ART</text>
+</svg>
